@@ -1,0 +1,4 @@
+read R5_16_K297.txt: N=297, red degrees 104..104
+red clique of size 5: none
+blue clique of size 16: none
+VERIFIED: 2-colouring of K_297 with no red K_5 and no blue K_16; hence R(5,16) >= 298

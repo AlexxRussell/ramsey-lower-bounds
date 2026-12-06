@@ -1,0 +1,8 @@
+n=297 red_edges=15444 blue_edges=28512 circulant=yes shard=0/2
+red K_5: none nodes=162511
+blue K_16: none nodes=1048762410
+VERDICT (5,16)-colouring of K_297 on this shard: ACCEPT
+n=297 red_edges=15444 blue_edges=28512 circulant=yes shard=1/2
+red K_5: none nodes=160118
+blue K_16: none nodes=1011396122
+VERDICT (5,16)-colouring of K_297 on this shard: ACCEPT
