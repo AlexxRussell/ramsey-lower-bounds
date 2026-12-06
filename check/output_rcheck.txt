@@ -1,0 +1,8 @@
+n=286 red_edges=15015 blue_edges=25740 circulant=yes shard=0/2
+red K_5: none nodes=184060
+blue K_15: none nodes=1067624097
+VERDICT (5,15)-colouring of K_286 on this shard: ACCEPT
+n=286 red_edges=15015 blue_edges=25740 circulant=yes shard=1/2
+red K_5: none nodes=181484
+blue K_15: none nodes=1025950288
+VERDICT (5,15)-colouring of K_286 on this shard: ACCEPT
