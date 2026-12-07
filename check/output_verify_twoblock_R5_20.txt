@@ -1,0 +1,15 @@
+# verify_twoblock R5_20_K440.txt 5 20  (7 December 2026)
+N=440  red edges=27720  red degree min=126 max=126
+sigma automorphism=1 tau automorphism=1 orbit(0)=440
+red K_5: none (exhaustive, 0.01s)
+red K_4 present=1
+blue K_20 through vertex 0: none (155307954 nodes, 70.4s)
+VERDICT: ACCEPT
+
+# control: verify_twoblock R5_20_K440.txt 4 19  (must REJECT)
+N=440  red edges=27720  red degree min=126 max=126
+sigma automorphism=1 tau automorphism=1 orbit(0)=440
+red K_4 FOUND: 0 7 18 128  (valid=1)
+red K_3 present=1
+blue K_19 FOUND: 0 436 431 437 427 371 391 375 356 361 296 421 236 221 188 184 132 72 407  valid=1
+VERDICT: REJECT

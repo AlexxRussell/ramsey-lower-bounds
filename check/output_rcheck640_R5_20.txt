@@ -1,0 +1,182 @@
+# rcheck640 R5_20_K440.txt 5 20 S 36, for S = 0..35 (all 440 roots, 36 processes), 7 December 2026
+# started Mon  7 Dec 2026 17:33:47 UTC  finished Mon  7 Dec 2026 17:44:43 UTC
+== shard 0/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=0/36
+red K_5: none nodes=22685
+blue K_20: none nodes=38666059241
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 1/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=1/36
+red K_5: none nodes=22666
+blue K_20: none nodes=36727153550
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 2/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=2/36
+red K_5: none nodes=22482
+blue K_20: none nodes=35984846824
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 3/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=3/36
+red K_5: none nodes=22477
+blue K_20: none nodes=34658566248
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 4/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=4/36
+red K_5: none nodes=22138
+blue K_20: none nodes=32958314940
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 5/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=5/36
+red K_5: none nodes=21927
+blue K_20: none nodes=31499140725
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 6/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=6/36
+red K_5: none nodes=21654
+blue K_20: none nodes=30831091678
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 7/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=7/36
+red K_5: none nodes=21456
+blue K_20: none nodes=30406845174
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 8/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=8/36
+red K_5: none nodes=21222
+blue K_20: none nodes=30199218414
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 9/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=9/36
+red K_5: none nodes=21205
+blue K_20: none nodes=29189045886
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 10/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=10/36
+red K_5: none nodes=20826
+blue K_20: none nodes=28307815845
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 11/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=11/36
+red K_5: none nodes=20649
+blue K_20: none nodes=28080338313
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 12/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=12/36
+red K_5: none nodes=20492
+blue K_20: none nodes=27797454354
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 13/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=13/36
+red K_5: none nodes=20386
+blue K_20: none nodes=27125406951
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 14/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=14/36
+red K_5: none nodes=20082
+blue K_20: none nodes=26404772359
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 15/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=15/36
+red K_5: none nodes=19923
+blue K_20: none nodes=25161482082
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 16/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=16/36
+red K_5: none nodes=19898
+blue K_20: none nodes=23962452970
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 17/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=17/36
+red K_5: none nodes=19795
+blue K_20: none nodes=23326040090
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 18/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=18/36
+red K_5: none nodes=19452
+blue K_20: none nodes=23262704588
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 19/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=19/36
+red K_5: none nodes=19236
+blue K_20: none nodes=22301743038
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 20/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=20/36
+red K_5: none nodes=19106
+blue K_20: none nodes=20642768709
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 21/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=21/36
+red K_5: none nodes=18867
+blue K_20: none nodes=19802331787
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 22/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=22/36
+red K_5: none nodes=18551
+blue K_20: none nodes=19235299568
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 23/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=23/36
+red K_5: none nodes=18479
+blue K_20: none nodes=18517633371
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 24/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=24/36
+red K_5: none nodes=18501
+blue K_20: none nodes=17376912080
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 25/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=25/36
+red K_5: none nodes=18403
+blue K_20: none nodes=16613377814
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 26/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=26/36
+red K_5: none nodes=18058
+blue K_20: none nodes=16527535226
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 27/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=27/36
+red K_5: none nodes=17919
+blue K_20: none nodes=16205297041
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 28/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=28/36
+red K_5: none nodes=17816
+blue K_20: none nodes=15927412315
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 29/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=29/36
+red K_5: none nodes=17790
+blue K_20: none nodes=15416136934
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 30/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=30/36
+red K_5: none nodes=17376
+blue K_20: none nodes=14939167251
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 31/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=31/36
+red K_5: none nodes=17359
+blue K_20: none nodes=14458609527
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 32/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=32/36
+red K_5: none nodes=17188
+blue K_20: none nodes=14166763923
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 33/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=33/36
+red K_5: none nodes=16952
+blue K_20: none nodes=14391990056
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 34/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=34/36
+red K_5: none nodes=16795
+blue K_20: none nodes=14018484869
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
+== shard 35/36
+n=440 red_edges=27720 blue_edges=68860 circulant=no shard=35/36
+red K_5: none nodes=16620
+blue K_20: none nodes=13453024742
+VERDICT (5,20)-colouring of K_440 on this shard: ACCEPT
