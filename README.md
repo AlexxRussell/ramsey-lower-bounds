@@ -66,7 +66,8 @@ An exhaustive search over two-block colourings with the symmetry described above
 unions of orbits of a multiplier group. For each family a SAT solver proposes a union of orbits, a clique
 finder returns the red K_5 and blue K_20 through vertex 0, and each becomes a clause, until a colouring
 passes or the family is proved empty. The family with blocks of 220 and multiplier 19 (61 orbit variables)
-gave this colouring on 7 December 2026; 1,123 other families for R(5,20) were proved empty.
+gave this colouring on 7 December 2026; of the other families tried for R(5,20), 1,123 were proved empty
+and 27 hit the time limit.
 
 The search programs and checkers were written and run by AI agents (Claude, Anthropic, and Gemini through
 Google Antigravity), directed by Alexander Russell. The colouring was found by the second, faster version
