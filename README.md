@@ -1,4 +1,4 @@
-# Lower bounds for classical Ramsey numbers: R(10,12) ≥ 859, R(7,10) ≥ 293, R(5,10) ≥ 150, R(4,11) ≥ 103, R(5,20) ≥ 441, R(5,15) ≥ 287, R(5,16) ≥ 298
+# Lower bounds for classical Ramsey numbers: R(10,12) ≥ 859, R(7,10) ≥ 293, R(6,11) ≥ 269, R(5,10) ≥ 150, R(4,11) ≥ 103, R(5,20) ≥ 441, R(5,15) ≥ 287, R(5,16) ≥ 298
 
 ## Summary
 
@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- |
 | R(10,12) | not tabulated (798 from R(10,10), Table Ia) | 857 (P. J. Chrisbacher, Zenodo 10.5281/zenodo.24509068; jamesal1/ramsey_records, 6 December 2026); 856 (google-research/ramsey_number_bounds, October 2026) | **859** | new; highest public bound found on 8 December 2026 |
 | R(7,10) | 292 (Table Ia, E. Kuznetsov 2016) | 292 (E. Kuznetsov, arXiv:1505.07186, 2016) | **293** | new; highest public bound found on 8 December 2026 |
+| R(6,11) | 262 (Table Ia, M. Tatarević 2020) | 262 (M. Tatarević, 2020) | **269** | new; highest public bound found on 8 December 2026 |
 | R(5,10) | 149 (Table Ia, Exoo–Tatarevic 2015) | 149 (G. Exoo and M. Tatarevic, 2015) | **150** | new; highest public bound found on 8 December 2026 |
 | R(4,11) | 102 (Table Ia, Exoo–Tatarevic 2015) | 102 (G. Exoo and M. Tatarevic, 2015) | **103** | new; highest public bound found on 8 December 2026 |
 | R(5,20) | 424 (Table IIa) | 433 (jamesal1/ramsey_records, 6 December 2026) | **441** | new; highest public bound we found on 7 December 2026 |
@@ -150,6 +151,75 @@ repositories collecting 2026 Ramsey witnesses (`jamesal1/ramsey_records`, `8rule
 `chrispbsmolen/ramsey-witnesses`, `arhancanli/quantavane-ramsey-records`, `Petebacher`), Zenodo, Hexagon, and
 arXiv, together with constructive inequalities (DS1 item 2.3.i gives 4·R(4,9) − 3 = 289; item 2.3.h gives at
 most 292). No public lower bound above 292 was found, breaking the 10-year-old record of 292.
+
+## R(6,11) ≥ 269
+
+There is a 2-colouring of the edges of K_268 with no red K_6 and no blue K_11, so **R(6,11) ≥ 269**.
+
+### The colouring
+
+This is a 2-block Z_134-invariant asymmetric 2-colouring of K_268 (35,778 edges in total). The 268 vertices
+are pairs (x, b) with x in Z_134 and b in {0, 1}, indexed as 134·b + x:
+
+- Inside block 0 (vertices 0 to 133), {(x, 0), (y, 0)} is red when min(|x − y|, 134 − |x − y|) is one of the
+  24 distances
+
+      1 4 5 6 9 13 14 16 17 19 20 21 22 23 24 25 30 31 33 36 37 43 45 58
+
+- Inside block 1 (vertices 134 to 267), {(x, 1), (y, 1)} is red when min(|x − y|, 134 − |x − y|) is one of
+  the 25 distances
+
+      1 4 5 6 9 13 14 16 17 19 20 21 22 23 24 25 30 31 33 36 37 43 45 47 54
+
+- Between the blocks, {(x, 0), (y, 1)} is red when y − x mod 134 is one of the 54 differences
+
+      1 3 5 7 13 14 17 19 20 25 26 27 28 29 30 31 33 34 36 37 41 44 45 46 49 51 54
+      79 82 84 87 88 89 92 96 97 99 100 102 103 104 105 106 107 108 113 114 116 119 120 126 128 130 132
+
+- All other edges are blue.
+
+Every vertex in block 0 has red degree 102 (blue degree 165) and every vertex in block 1 has red degree 104
+(blue degree 163): 13,802 red edges (average degree 103.00) and 21,976 blue edges (average degree 164.00).
+
+### How it was checked
+
+Three separately written programs read the full 268 × 268 graph with zero symmetry assumptions (`FULL_EXACT`)
+and accept it:
+
+1. `check/checker_bb.cpp` (C++20, Tomita/BBMC greedy-colouring branch and bound, run on `R6_11_K268.g6`):
+   no red K_6 (86,785 nodes; 1.7 ms on 18 threads) and no blue K_11 (13,511,829 nodes; 99.4 ms on 18 threads).
+   Output: `check/output_checker_bb_R6_11.txt`.
+2. `check/checker_ref.c` (pure C99 textbook bitset intersection backtracking with no colouring bound or vertex
+   reordering, run on `R6_11_K268.txt --format adj`): no red K_6 (253,200 nodes; 1.6 ms on 16 threads) and
+   no blue K_11 (103,872,754 nodes; 472.1 ms on 16 threads). Output: `check/output_checker_ref_R6_11.txt`.
+3. The pure-Python checker of the Leaps in Bounds tracker (`leapsinbounds.org`): no red K_6 (0.60 seconds)
+   and no blue K_11 (64.7 seconds; 65.4 seconds total on one core).
+
+Controls: asked for a red K_5 and a blue K_10 instead, all three checkers find concrete witnesses and re-check
+every pair on the raw matrix (for example, red K_5 `{0, 1, 5, 6, 22}` and blue K_10
+`{0, 2, 10, 12, 44, 51, 54, 62, 196, 261}`). Thus the clique number is exactly 5 and the independence number
+is exactly 10. Both `R6_11_K268.g6` (SHA-256
+`9b694e9063f2a5c16dc14a0fd647a3299a51a52f16f3ac0a9792ede46ff5a161`) and `R6_11_K268.txt` (SHA-256
+`559ce2523664f2b5fb2ea8f74c7fd34280e4ec2ace0ade6c744a4346464de7fa`) decode to the exact same 268 × 268
+adjacency matrix entry by entry.
+
+### How it was found
+
+Found on 8 December 2026 (UTC) via computational search over 2-block Z_134-invariant asymmetric colourings.
+
+Research direction, target selection, and verification standards were led by Alexander Russell, with
+implementation, computational search, and verification assisted by AI agents (Google Gemini, OpenAI Codex,
+and Anthropic Claude).
+
+### Public state checked
+
+On 8 December 2026 (UTC) we checked Radziszowski's survey (revision 18, April 2026: Table Ia lists 262 from
+M. Tatarević 2020; Table Ib upper bound 1,346 from Angeltveit and McKay 2024), `ramseygraphs.org` (262), the
+Leaps in Bounds tracker (`leapsinbounds.org`, verified certificate `ramsey-6-11-lower-262` at 262), GitHub
+repositories collecting 2026 Ramsey witnesses (`jamesal1/ramsey_records`, `8rulerstar/ramsey-lower-bounds`,
+`chrispbsmolen/ramsey-witnesses`, `arhancanli/quantavane-ramsey-records`, `Petebacher`), Zenodo, Hexagon, and
+arXiv, together with constructive inequalities (DS1 item 2.3.i gives 4·R(5,6) − 3 = 233; item 2.3.h gives at
+most 261). No public lower bound above 262 was found, improving the 6-year-old record by 7 vertices.
 
 ## R(5,10) ≥ 150
 
@@ -401,6 +471,8 @@ above is a direct witness for the stronger bound 298.
 - `R10_12_K858.g6`: the red graph in graph6 (no 10-clique, no independent set of size 12).
 - `R7_10_K292.txt`: first line 292, then the 292 × 292 matrix (1 = red, 0 = blue).
 - `R7_10_K292.g6`: the red graph in graph6 (no 7-clique, no independent set of size 10).
+- `R6_11_K268.txt`: first line 268, then the 268 × 268 matrix (1 = red, 0 = blue).
+- `R6_11_K268.g6`: the red graph in graph6 (no 6-clique, no independent set of size 11).
 - `R5_10_K149.txt`: first line 149, then the 149 × 149 matrix (1 = red, 0 = blue).
 - `R5_10_K149.g6`: the red graph in graph6 (no 5-clique, no independent set of size 10).
 - `R4_11_K102.txt`: first line 102, then the 102 × 102 matrix (1 = red, 0 = blue).
@@ -412,13 +484,15 @@ above is a direct witness for the stronger bound 298.
 - `R5_16_K297.txt`, `R5_16_K297.g6`: the same for the 297-vertex colouring (no 5-clique, no independent
   set of size 16).
 - `check/checker_bb.cpp`, `check/checker_ref.c`: the two independent checkers used for R(10,12), R(7,10),
-  R(5,10), and R(4,11).
+  R(6,11), R(5,10), and R(4,11).
 - `check/core797_shift.aut`: cyclic shift automorphism generator on the 797-vertex core [0, 797), exhaustively
   audited before use by `checker_ref`.
 - `check/output_checker_bb_R10_12.txt`, `check/output_checker_ref_R10_12.txt`: their output on the
   858-vertex colouring (including K_9 and K_11 tightness controls).
 - `check/output_checker_bb_R7_10.txt`, `check/output_checker_ref_R7_10.txt`: their output on the
   292-vertex colouring (including K_6 and K_9 tightness controls).
+- `check/output_checker_bb_R6_11.txt`, `check/output_checker_ref_R6_11.txt`: their output on the
+  268-vertex colouring (including K_5 and K_10 tightness controls).
 - `check/output_checker_bb_R5_10.txt`, `check/output_checker_ref_R5_10.txt`: their output on the
   149-vertex colouring (including K_4 and K_9 tightness controls).
 - `check/output_checker_bb_R4_11.txt`, `check/output_checker_ref_R4_11.txt`: their output on the
@@ -445,11 +519,16 @@ cc -O3 -std=c99 -pthread -o checker_ref check/checker_ref.c
 ./checker_ref R10_12_K858.txt --format adj --color 1 --target 10 --split 797 --core-free 10 --core-aut check/core797_shift.aut --threads 16
 ./checker_ref R10_12_K858.txt --format adj --color 2 --target 12 --split 797 --core-free 10 --core-aut check/core797_shift.aut --threads 16
 
-# R(7,10) >= 293, R(5,10) >= 150, R(4,11) >= 103 (two independent FULL_EXACT checkers, < 0.2 seconds total)
+# R(7,10) >= 293, R(6,11) >= 269, R(5,10) >= 150, R(4,11) >= 103 (two independent FULL_EXACT checkers)
 ./checker_bb R7_10_K292.g6 --color 1 --target 7                               # FULL_EXACT; STATUS=FREE
 ./checker_bb R7_10_K292.g6 --color 2 --target 10                              # FULL_EXACT; STATUS=FREE
 ./checker_ref R7_10_K292.txt --format adj --color 1 --target 7 --threads 16   # FULL_EXACT; STATUS=FREE
 ./checker_ref R7_10_K292.txt --format adj --color 2 --target 10 --threads 16  # FULL_EXACT; STATUS=FREE
+
+./checker_bb R6_11_K268.g6 --color 1 --target 6                               # FULL_EXACT; STATUS=FREE
+./checker_bb R6_11_K268.g6 --color 2 --target 11                              # FULL_EXACT; STATUS=FREE
+./checker_ref R6_11_K268.txt --format adj --color 1 --target 6 --threads 16   # FULL_EXACT; STATUS=FREE
+./checker_ref R6_11_K268.txt --format adj --color 2 --target 11 --threads 16  # FULL_EXACT; STATUS=FREE
 
 ./checker_bb R5_10_K149.g6 --color 1 --target 5                               # FULL_EXACT; STATUS=FREE
 ./checker_bb R5_10_K149.g6 --color 2 --target 10                              # FULL_EXACT; STATUS=FREE
@@ -486,6 +565,7 @@ python3 check/verify_ramsey.py R5_16_K297.txt 5 16 2
 - G. Exoo and M. Tatarevic, *New lower bounds for classical Ramsey numbers*, Electronic Journal of
   Combinatorics 22(3) (2015) #P3.11.
 - E. Kuznetsov, *Computational lower limits on small Ramsey numbers*, preprint, arXiv:1505.07186 (2016).
+- M. Tatarević, *Ramsey numbers lower bounds* (2020), github.com/milostatarevic/ramsey-numbers.
 - Earlier public witnesses (2026): github.com/google-research/google-research (`ramsey_number_bounds`),
   P. J. Chrisbacher (github.com/Petebacher/ramsey-r10-12, Zenodo 10.5281/zenodo.24509068;
   github.com/Petebacher/ramsey-r5-20-21), github.com/jamesal1/ramsey_records,
@@ -498,7 +578,7 @@ python3 check/verify_ramsey.py R5_16_K297.txt 5 16 2
 - 6 December 2026: R(5,16) ≥ 298 added.
 - 7 December 2026: R(5,20) ≥ 441 added; comparison for R(5,15) and R(5,16) corrected (earlier public
   witnesses of November 2026, see the top).
-- 8 December 2026: R(10,12) ≥ 859, R(7,10) ≥ 293, R(5,10) ≥ 150, and R(4,11) ≥ 103 added.
+- 8 December 2026: R(10,12) ≥ 859, R(7,10) ≥ 293, R(6,11) ≥ 269, R(5,10) ≥ 150, and R(4,11) ≥ 103 added.
 
 ## Contact
 
